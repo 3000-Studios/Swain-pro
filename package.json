@@ -27,10 +27,20 @@
     "@astrojs/check": "^0.9.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.2.2",
+    "astro": "^7.4.7",
     "playwright": "^1.65.1",
     "prettier": "^3.8.4",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "websocket-driver": "^0.8.3",
+    "sharp": "^0.35.5",
+    "devalue": "^5.9.3",
+    "@grpc/grpc-js": "^1.13.6",
+    "fast-uri": "^3.1.9",
+    "postcss-selector-parser": "^6.1.5",
+    "svgo": "^4.1.0"
   }
 }
