@@ -59,6 +59,9 @@ export default function MusicToggle() {
     if (TRACKS.length === 0) return
 
     const audio = new Audio()
+    audio.id = 'site-music'
+    audio.style.display = 'none'
+    document.body.appendChild(audio)
     audio.volume = VOLUME
     audio.preload = 'auto'
     audioRef.current = audio
