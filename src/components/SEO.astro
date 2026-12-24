@@ -12,7 +12,7 @@ interface Props {
 const {
   title = 'Mr. Swain — AI Developer & Automation Engineer | swain.pro',
   description = 'Mr. Swain builds scalable AI systems, automation workflows, LLM integrations, and intelligent tools. AI Developer, Automation Engineer, Python & LangChain Expert based in Atlanta, GA.',
-  image = '/og-image.png',
+  image = '/images/jeremy-swain.png',
   type = 'website',
   publishDate,
   tags = [],
@@ -28,7 +28,7 @@ const personSchema = {
   '@type': 'Person',
   name: 'Mr. Swain',
   url: siteUrl,
-  image: `${siteUrl}/Mr. Swain-swain.jpg`,
+  image: `${siteUrl}/images/jeremy-swain.png`,
   jobTitle: 'AI Developer & Automation Engineer',
   description: 'AI Developer, Automation Engineer, LLM Integration Specialist, Python & LangChain Expert, Business Analyst, Intelligent Systems Builder based in Atlanta, GA.',
   address: { '@type': 'PostalAddress', addressLocality: 'Atlanta', addressRegion: 'GA', addressCountry: 'US' },
@@ -70,7 +70,8 @@ const serviceSchema = {
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="manifest" href="/manifest.webmanifest" />
 
 <!-- Fonts are loaded once in BaseLayout (Playfair Display / Source Sans 3 / JetBrains Mono) -->
 

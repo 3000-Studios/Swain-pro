@@ -2,11 +2,13 @@
 // Every 3000 Studios Press title in two endless rows of 3D covers, the same
 // shelf as 3000studios.vip. Rows pause on hover/focus and with the Pause
 // button; with reduced motion they become swipeable rails instead.
-import { STORE_BOOKS, STORE_PRICE, SHELVES, coverUrl, type StoreBook } from '../data/books'
+import { STORE_BOOKS, STORE_PRICE, SHELVES, coverUrl } from '../data/books'
 
-const ROW_A = STORE_BOOKS.filter((_, i) => i % 2 === 0)
-const ROW_B = STORE_BOOKS.filter((_, i) => i % 2 === 1)
-const rows: { books: StoreBook[]; dur: number; reverse: boolean }[] = [
+const INFLATION=[30,29,28,27].map(a=>({title:`Christmas Coloring Book — Ages ${a}`,cat:'kitchen' as const,url:'https://3000studios.vip/books',cover:'',price:`$${a}.99`,img:`https://3000studios.vip/assets/books/covers/P3-AGE-${a}.webp`}))
+const ALL=[...INFLATION,...STORE_BOOKS.map(b=>({...b,price:STORE_PRICE,img:coverUrl(b,320)}))]
+const ROW_A = ALL.filter((_, i) => i % 2 === 0)
+const ROW_B = ALL.filter((_, i) => i % 2 === 1)
+const rows: { books: typeof ALL; dur: number; reverse: boolean }[] = [
   { books: ROW_A, dur: 150, reverse: false },
   { books: ROW_B, dur: 170, reverse: true },
 ]
@@ -16,7 +18,11 @@ const STORES=[
  {name:'Payhip',count:STORE_BOOKS.length,url:'https://payhip.com/3000Studios',note:'every title $9.99'},
  {name:'Shopify',count:32,url:'https://3000studios.shop',note:'3000 Studios store'},
  {name:'itch.io',count:20,url:'https://3000studios.itch.io',note:'books + packs + games'},
- {name:'3000studios.vip',count:STORE_BOOKS.length,url:'https://3000studios.vip/books',note:'the full shelf'},
+ {name:'3000studios.vip',count:335,url:'https://3000studios.vip/books',note:'all live books'},
+ {name:'Gumroad',count:'live',url:'https://3000studios.gumroad.com',note:'planners + books'},
+ {name:'Ko-fi',count:'live',url:'https://ko-fi.com/3000studios',note:'books + gifts'},
+ {name:'Books2Read',count:'live',url:'https://books2read.com',note:'wide ebook stores'},
+ {name:'XinXii',count:'live',url:'https://www.xinxii.com',note:'ebook store'},
 ]
 const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.length} BOOKS · ONE SHELF ✦ `
 
@@ -57,11 +63,11 @@ const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.l
             <li>
               <a class="book" href={b.url} target="_blank" rel="noopener noreferrer" aria-label={`${b.title}, ${STORE_PRICE} on Payhip (opens in a new tab)`}>
                 <span class="book__cover">
-                  <img src={coverUrl(b, 320)} alt="" width="320" height="480" loading={r === 0 && i < 8 ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={b.img} alt="" width="320" height="480" loading={r === 0 && i < 4 ? 'eager' : 'lazy'} decoding="async" />
                 </span>
                 <span class="book__meta">
                   <b>{b.title}</b>
-                  <span>{STORE_PRICE} · Buy</span>
+                  <span>{b.price} · Buy</span>
                 </span>
               </a>
             </li>
@@ -70,11 +76,11 @@ const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.l
             <li aria-hidden="true" class="book-row__dup">
               <a class="book" href={b.url} target="_blank" rel="noopener noreferrer" tabindex="-1">
                 <span class="book__cover">
-                  <img src={coverUrl(b, 320)} alt="" width="320" height="480" loading="lazy" decoding="async" />
+                  <img src={b.img} alt="" width="320" height="480" loading="lazy" decoding="async" />
                 </span>
                 <span class="book__meta">
                   <b>{b.title}</b>
-                  <span>{STORE_PRICE} · Buy</span>
+                  <span>{b.price} · Buy</span>
                 </span>
               </a>
             </li>
