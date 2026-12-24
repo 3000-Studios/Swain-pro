@@ -14,17 +14,18 @@ const rows: { books: typeof ALL; dur: number; reverse: boolean }[] = [
 ]
 const shelfCount = new Set(STORE_BOOKS.map((b) => b.cat)).size
 const SHELF_URL = 'https://3000studios.vip/books'
+// Counts verified live 2026-12-24: 3000studios.space/books lists 336 for
+// sale of 368 titles (32 coming soon); vip/books shelf = 93; itch = 20 items.
+const LIVE_BOOKS=336, PUBLISHED_TITLES=368
 const STORES=[
- {name:'Payhip',count:STORE_BOOKS.length,url:'https://payhip.com/3000Studios',note:'every title $9.99'},
- {name:'Shopify',count:32,url:'https://3000studios.shop',note:'3000 Studios store'},
+ {name:'3000studios.space',count:LIVE_BOOKS,url:'https://3000studios.space/books',note:'books for sale now'},
+ {name:'Payhip',count:STORE_BOOKS.length,url:'https://payhip.com/3000Studios',note:'this shelf · $9.99'},
+ {name:'3000studios.vip',count:93,url:'https://3000studios.vip/books',note:'the book shelf'},
  {name:'itch.io',count:20,url:'https://3000studios.itch.io',note:'books + packs + games'},
- {name:'3000studios.vip',count:335,url:'https://3000studios.vip/books',note:'all live books'},
- {name:'Gumroad',count:'live',url:'https://3000studios.gumroad.com',note:'planners + books'},
- {name:'Ko-fi',count:'live',url:'https://ko-fi.com/3000studios',note:'books + gifts'},
- {name:'Books2Read',count:'live',url:'https://books2read.com',note:'wide ebook stores'},
- {name:'XinXii',count:'live',url:'https://www.xinxii.com',note:'ebook store'},
+ {name:'Shopify',count:32,url:'https://3000studios.shop',note:'3000 Studios store'},
+ {name:'Gumroad',count:null,url:'https://3000studios.gumroad.com',note:'planners + books'},
 ]
-const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.length} BOOKS · ONE SHELF ✦ `
+const spiral=`✦ ${LIVE_BOOKS} LIVE BOOKS ✦ ${PUBLISHED_TITLES} PUBLISHED TITLES ✦ ONE SHELF ✦ `
 
 ---
 
@@ -36,14 +37,14 @@ const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.l
       <div>
         <p class="section-label">3000 Studios Press</p>
         <h2 id="books-title" class="text-4xl sm:text-5xl font-black text-[var(--color-text)]">
-          {STORE_BOOKS.length} books. <span class="gradient-text-animated">One shelf.</span>
+          {LIVE_BOOKS} books live. <span class="gradient-text-animated">One shelf.</span>
         </h2>
         <p class="text-[var(--color-dim)] text-lg leading-relaxed mt-4 max-w-2xl">
           Published by 3000 Studios Press, Mr. Swain's studio, across {shelfCount} shelves: {SHELVES.slice(0, 4).map((s) => s.label).join(', ')} and more.
-          Every title is {STORE_PRICE} on Payhip.
+          {PUBLISHED_TITLES} published titles in all — this scrolling shelf is the {STORE_BOOKS.length}-title Payhip shelf at {STORE_PRICE} each.
         </p>
       </div>
-      <div class="store-3d" role="list" aria-label="Stores carrying these books">{STORES.map(st=>(<a role="listitem" href={st.url} target="_blank" rel="noopener noreferrer"><b>{st.name}</b><span>{st.count} live · {st.note}</span></a>))}</div>
+      <div class="store-3d" role="list" aria-label="Stores carrying these books">{STORES.map(st=>(<a role="listitem" href={st.url} target="_blank" rel="noopener noreferrer"><b>{st.name}</b><span>{st.count?`${st.count} live · `:''}{st.note}</span></a>))}</div>
       <div class="flex flex-wrap items-center gap-3">
         <button type="button" class="book-shelf__pause" data-shelf-toggle aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" data-icon-pause><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
@@ -56,7 +57,7 @@ const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.l
   </div>
 
   <div class="book-shelf__rows pb-20 sm:pb-24">
-    {rows.map((row, r) => (<>{r===1 && (<div class="spiral-divider" aria-label={`${STORE_BOOKS.length} live books published`}><div class="spiral-track">{Array.from({length:4}).map(()=>(<span>{spiral.split('').map((ch,i)=>(<i style={`--i:${i}`}>{ch===' '?'\u00a0':ch}</i>))}</span>))}</div></div>)}
+    {rows.map((row, r) => (<>{r===1 && (<div class="spiral-divider" aria-label={`${LIVE_BOOKS} live books, ${PUBLISHED_TITLES} published titles`}><div class="spiral-track">{Array.from({length:4}).map(()=>(<span>{spiral.split('').map((ch,i)=>(<i style={`--i:${i}`}>{ch===' '?'\u00a0':ch}</i>))}</span>))}</div></div>)}
       <div class={`book-row${row.reverse ? ' book-row--rev' : ''}`} style={`--dur:${row.dur}s`}>
         <ul class="book-row__track" role="list">
           {row.books.map((b, i) => (
@@ -263,12 +264,13 @@ const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.l
   .store-3d a:hover,.store-3d a:focus-visible,.store-3d a:active{transform:perspective(600px) rotateX(0) rotateY(0) scale(1.18);z-index:5}
   .store-3d b{display:block;font-size:1.35rem;text-shadow:2px 2px 0 #7c5cff,4px 4px 0 rgba(0,0,0,.6)}
   .store-3d span{font-size:.75rem;color:var(--color-amber)}
-  .book-shelf:hover .book-row__track,.book-shelf:focus-within .book-row__track,.book-shelf.is-touched .book-row__track{animation-play-state:paused}
+  .book-row.is-touched .book-row__track{animation-play-state:paused}
   .book:hover,.book:focus-visible,.book:active{transform:scale(1.22);z-index:6;position:relative}
   .book{transition:transform .25s}
   .spiral-divider{overflow:hidden;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   .spiral-track{display:flex;width:max-content;animation:spiral-move calc(var(--beat,.5s)*16) linear infinite}
   .spiral-track span{display:flex}
+  .book-shelf.beat-pulse .spiral-track i{color:#fff}
   .spiral-track i{font-style:normal;font-weight:900;color:var(--color-amber);text-shadow:2px 2px 0 #7c5cff;display:inline-block;animation:spiral-letter calc(var(--beat,.5s)*2) ease-in-out infinite;animation-delay:calc(var(--i)*.045s)}
   @keyframes spiral-move{to{transform:translateX(-25%)}}
   @keyframes spiral-letter{0%,100%{transform:translateY(-7px) rotateX(55deg) scale(.9)}50%{transform:translateY(7px) rotateX(-55deg) scale(1.18)}}
@@ -302,9 +304,39 @@ const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.l
       if (label) label.textContent = paused ? 'Play' : 'Pause'
     })
     shelf.addEventListener('pointermove',(e)=>{const r=shelf.getBoundingClientRect();shelf.style.setProperty('--mx',String(((e.clientX-r.left)/r.width-.5)*18));shelf.style.setProperty('--my',String(((e.clientY-r.top)/r.height-.5)*12))})
-    shelf.addEventListener('touchstart',()=>shelf.classList.add('is-touched'),{passive:true})
-    shelf.addEventListener('touchend',()=>setTimeout(()=>shelf.classList.remove('is-touched'),1200),{passive:true})
-    // Beat sync: if site music audio exists use its playback pulse, else 120bpm
-    setInterval(()=>{const a=document.querySelector('audio');shelf.style.setProperty('--beat',a&&!a.paused?'.46s':'.5s')},1000)
+    shelf.querySelectorAll('.book-row').forEach(row=>{
+      row.addEventListener('touchstart',()=>row.classList.add('is-touched'),{passive:true})
+      row.addEventListener('touchend',()=>setTimeout(()=>row.classList.remove('is-touched'),1200),{passive:true})
+    })
+    // True beat sync: analyse the site music element's bass energy; each
+    // detected beat pulses the spiral divider. Falls back to 120bpm idle.
+    let ctx:AudioContext|undefined, analyser:AnalyserNode|undefined, lastBeat=0, bassAvg=0
+    const hook=()=>{
+      const a=document.querySelector<HTMLAudioElement>('#site-music')
+      if(!a||analyser) return
+      const start=()=>{
+        try{
+          ctx??=new AudioContext()
+          if(!analyser){const src=ctx.createMediaElementSource(a);analyser=ctx.createAnalyser();analyser.fftSize=256;src.connect(analyser);analyser.connect(ctx.destination)}
+          ctx.resume()
+          const data=new Uint8Array(analyser.frequencyBinCount)
+          const tick=(t:number)=>{
+            if(a.paused){shelf.style.setProperty('--beat','.5s');requestAnimationFrame(tick);return}
+            analyser!.getByteFrequencyData(data)
+            const bass=(data[1]+data[2]+data[3]+data[4])/4
+            bassAvg=bassAvg*.92+bass*.08
+            if(bass>bassAvg*1.25&&bass>90&&t-lastBeat>240){
+              if(lastBeat)shelf.style.setProperty('--beat',`${Math.min(.9,Math.max(.3,(t-lastBeat)/1000))}s`)
+              lastBeat=t; shelf.classList.remove('beat-pulse'); void shelf.offsetWidth; shelf.classList.add('beat-pulse')
+            }
+            requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        }catch{/* music keeps playing unanalysed */}
+      }
+      a.addEventListener('play',start)
+      if(!a.paused)start()
+    }
+    hook(); setTimeout(hook,1500)
   })
 </script>
