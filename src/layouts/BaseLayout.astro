@@ -46,9 +46,12 @@ const ADSENSE_CLIENT = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-58009774
 
     <SEO {...seoProps} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://cdn.pixabay.com" />
+    <link rel="dns-prefetch" href="https://videos.pexels.com" />
+    <link rel="dns-prefetch" href="https://3000studios.vip" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/premium-3000.css" /><!-- laneB-20261217 premium -->
@@ -411,12 +414,20 @@ const ADSENSE_CLIENT = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-58009774
         )
       }
 
-      // Kick off first video
-      const lastBg = parseInt(sessionStorage.getItem('swain-bg-idx') || '-1')
-      bgIdx = randBgIdx(lastBg)
-      sessionStorage.setItem('swain-bg-idx', String(bgIdx))
-      loadBg(vidA, bgIdx)
-      vidA.addEventListener('canplay', () => vidA.classList.add('bg-active'), { once: true })
+      // Kick off first video — desktop only, after idle; mobile keeps the
+      // gradient/glow design without a multi-MB external video download.
+      const bgOk = !matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches && !(navigator as any).connection?.saveData
+      if (bgOk) {
+        const startBg = () => {
+          const lastBg = parseInt(sessionStorage.getItem('swain-bg-idx') || '-1')
+          bgIdx = randBgIdx(lastBg)
+          sessionStorage.setItem('swain-bg-idx', String(bgIdx))
+          loadBg(vidA, bgIdx)
+          vidA.addEventListener('canplay', () => vidA.classList.add('bg-active'), { once: true })
+        }
+        if ('requestIdleCallback' in window) requestIdleCallback(startBg, { timeout: 2500 })
+        else setTimeout(startBg, 1200)
+      }
       vidA.addEventListener('ended', crossfade)
       vidB.addEventListener('ended', crossfade)
 

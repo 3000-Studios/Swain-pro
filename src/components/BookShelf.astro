@@ -2,7 +2,7 @@
 // Every 3000 Studios Press title in two endless rows of 3D covers, the same
 // shelf as 3000studios.vip. Rows pause on hover/focus and with the Pause
 // button; with reduced motion they become swipeable rails instead.
-import { STORE_BOOKS, STORE_PRICE, SHELVES, coverUrl, type StoreBook } from '../data/books'
+import { STORE_BOOKS, STORE_PRICE, SHELVES, coverUrl } from '../data/books'
 
 const INFLATION=[30,29,28,27].map(a=>({title:`Christmas Coloring Book — Ages ${a}`,cat:'kitchen' as const,url:'https://3000studios.vip/books',cover:'',price:`$${a}.99`,img:`https://3000studios.vip/assets/books/covers/P3-AGE-${a}.webp`}))
 const ALL=[...INFLATION,...STORE_BOOKS.map(b=>({...b,price:STORE_PRICE,img:coverUrl(b,320)}))]
@@ -64,7 +64,7 @@ const spiral=`✦ ${LIVE_BOOKS} LIVE BOOKS ✦ ${PUBLISHED_TITLES} PUBLISHED TIT
             <li>
               <a class="book" href={b.url} target="_blank" rel="noopener noreferrer" aria-label={`${b.title}, ${STORE_PRICE} on Payhip (opens in a new tab)`}>
                 <span class="book__cover">
-                  <img src={b.img} alt="" width="320" height="480" loading={r === 0 && i < 8 ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={b.img} alt="" width="320" height="480" loading={r === 0 && i < 4 ? 'eager' : 'lazy'} decoding="async" />
                 </span>
                 <span class="book__meta">
                   <b>{b.title}</b>
