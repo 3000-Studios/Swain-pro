@@ -35,8 +35,8 @@ const recentPosts = blogPosts.slice(0, 3)
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_45%)]"></div>
     </div>
 
-    <HeroCanvas3D client:only="react" />
-    <SpiderWebBg client:only="react" />
+    <HeroCanvas3D client:media="(min-width: 769px)" />
+    <SpiderWebBg client:visible />
 
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 lg:py-36 w-full">
       <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-16 items-center">
@@ -161,7 +161,7 @@ const recentPosts = blogPosts.slice(0, 3)
   <section class="section-light relative overflow-hidden" aria-label="About Mr. Swain">
     <SectionVideoBg src="/videos/hero-about.mp4" class="section-video-bg--light" opacity="0.12" />
     <!-- Section 2 background: aquarium with tsunami mouse effect -->
-    <FluidInkBg client:only="react" />
+    <FluidInkBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
@@ -233,7 +233,7 @@ const recentPosts = blogPosts.slice(0, 3)
   <section class="section-dark relative overflow-hidden" aria-label="Featured Projects">
     <SectionVideoBg src="/videos/hero-case-studies.mp4" class="section-video-bg--dark" opacity="0.18" />
     <!-- Section 3 background: perspective 3D wireframe grid receding to horizon -->
-    <GalaxyBg client:only="react" />
+    <GalaxyBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
 
       <div class="reveal-up flex items-end justify-between mb-14">
@@ -442,7 +442,7 @@ const recentPosts = blogPosts.slice(0, 3)
   <section class="section-light relative overflow-hidden" aria-label="AI demos and videos">
     <SectionVideoBg src="/videos/hero-services.mp4" class="section-video-bg--light" opacity="0.12" />
     <!-- Section 4 background: electric lightning arcs to cursor -->
-    <LightningBg client:only="react" />
+    <LightningBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
 
       <div class="reveal-up mb-14">
@@ -522,7 +522,7 @@ const recentPosts = blogPosts.slice(0, 3)
   <section class="section-dark relative overflow-hidden" aria-label="Technical skills">
     <SectionVideoBg src="/videos/hero-resume.mp4" class="section-video-bg--dark" opacity="0.16" />
     <!-- Section 5 background: perspective 3D wireframe grid receding to horizon -->
-    <PlasmaBg client:only="react" />
+    <PlasmaBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
 
       <div class="reveal-up mb-14">
@@ -612,7 +612,7 @@ const recentPosts = blogPosts.slice(0, 3)
   <section class="section-light relative overflow-hidden" aria-label="Recent blog posts">
     <SectionVideoBg src="/videos/hero-blog.mp4" class="section-video-bg--light" opacity="0.11" />
     <!-- Section 6 background: perspective 3D wireframe grid receding to horizon -->
-    <SpiderWebBg client:only="react" />
+    <SpiderWebBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
 
       <div class="reveal-up flex items-end justify-between mb-14">
@@ -682,7 +682,7 @@ const recentPosts = blogPosts.slice(0, 3)
     </div>
 
     <!-- Section 7 background: perspective 3D wireframe grid receding to horizon -->
-    <FluidInkBg client:only="react" />
+    <FluidInkBg client:visible />
 
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-32">
       <div class="reveal-up max-w-2xl mx-auto text-center">

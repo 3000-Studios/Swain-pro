@@ -26,23 +26,25 @@ const ADSENSE_CLIENT = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-58009774
 <html lang="en">
   <head>
     <!-- Google Analytics (GA4) -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
-    <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+
+    <script is:inline define:vars={{ GA_MEASUREMENT_ID, ADSENSE_CLIENT }}>
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
       }
       gtag('js', new Date())
       gtag('config', GA_MEASUREMENT_ID)
+      const loadThird = () => {
+        for (const src of [`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`, `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`]) {
+          const s = document.createElement('script'); s.async = true; s.src = src; s.crossOrigin = 'anonymous'; document.head.appendChild(s)
+        }
+      }
+      if ('requestIdleCallback' in window) requestIdleCallback(loadThird, { timeout: 3000 }); else setTimeout(loadThird, 2000)
     </script>
 
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
-    <script
-      is:inline
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-      crossorigin="anonymous"></script>
+
 
     <SEO {...seoProps} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

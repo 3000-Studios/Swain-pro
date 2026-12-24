@@ -17,7 +17,7 @@ const groupsTotal = new Set(domains.map((d) => d.category)).size
   <!-- Hero (dark) -->
   <section class="section-dark relative overflow-hidden min-h-[80vh] flex items-center">
     <HeroVideo src="/videos/hero-domains.mp4" />
-    <HexGridBg client:only="react" />
+    <HexGridBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32">
       <div class="max-w-2xl">
         <p class="section-label">Ventures</p>
@@ -68,7 +68,7 @@ const groupsTotal = new Set(domains.map((d) => d.category)).size
 
   <!-- CTA (dark) -->
   <section class="section-dark relative overflow-hidden">
-    <LavaBg client:only="react" />
+    <LavaBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24">
       <div class="reveal-up max-w-xl">
         <h2 class="text-3xl font-black mb-5 text-[var(--color-text)]">Interested in a venture?</h2>

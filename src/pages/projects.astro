@@ -15,7 +15,7 @@ import { projects } from '../data/projects'
   <!-- Hero (dark) -->
   <section class="section-dark relative overflow-hidden min-h-[80vh] flex items-center">
     <HeroVideo src="/videos/hero-case-studies.mp4" />
-    <GalaxyBg client:only="react" />
+    <GalaxyBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32">
       <div class="max-w-2xl">
         <p class="section-label">Portfolio</p>
@@ -32,9 +32,9 @@ import { projects } from '../data/projects'
 
   <!-- Explorer (dark) -->
   <section class="section-dark relative overflow-hidden">
-    <NeuralNetBg client:only="react" />
+    <NeuralNetBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24">
-      <ProjectExplorer projects={projects} client:load />
+      <ProjectExplorer projects={projects} client:visible />
     </div>
   </section>
 
