@@ -12,10 +12,19 @@ const rows: { books: StoreBook[]; dur: number; reverse: boolean }[] = [
 ]
 const shelfCount = new Set(STORE_BOOKS.map((b) => b.cat)).size
 const SHELF_URL = 'https://3000studios.vip/books'
+const STORES=[
+ {name:'Payhip',count:STORE_BOOKS.length,url:'https://payhip.com/3000Studios',note:'every title $9.99'},
+ {name:'Shopify',count:32,url:'https://3000studios.shop',note:'3000 Studios store'},
+ {name:'itch.io',count:20,url:'https://3000studios.itch.io',note:'books + packs + games'},
+ {name:'3000studios.vip',count:STORE_BOOKS.length,url:'https://3000studios.vip/books',note:'the full shelf'},
+]
+const spiral=`✦ ${STORE_BOOKS.length} LIVE BOOKS PUBLISHED ✦ ${STORE_BOOKS.length} BOOKS · ONE SHELF ✦ `
+
 ---
 
 <section id="books" class="book-shelf section-dark relative overflow-hidden" aria-labelledby="books-title" data-shelf>
   <div class="book-shelf__glow" aria-hidden="true"></div>
+  <div class="store-wall" aria-hidden="true">{Array.from({length:24}).map((_,i)=>(<span style={`--i:${i}`}>{STORES[i%STORES.length].name}</span>))}</div>
   <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-24">
     <div class="reveal-up flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-6">
       <div>
@@ -28,6 +37,7 @@ const SHELF_URL = 'https://3000studios.vip/books'
           Every title is {STORE_PRICE} on Payhip.
         </p>
       </div>
+      <div class="store-3d" role="list" aria-label="Stores carrying these books">{STORES.map(st=>(<a role="listitem" href={st.url} target="_blank" rel="noopener noreferrer"><b>{st.name}</b><span>{st.count} live · {st.note}</span></a>))}</div>
       <div class="flex flex-wrap items-center gap-3">
         <button type="button" class="book-shelf__pause" data-shelf-toggle aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" data-icon-pause><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
@@ -40,7 +50,7 @@ const SHELF_URL = 'https://3000studios.vip/books'
   </div>
 
   <div class="book-shelf__rows pb-20 sm:pb-24">
-    {rows.map((row, r) => (
+    {rows.map((row, r) => (<>{r===1 && (<div class="spiral-divider" aria-label={`${STORE_BOOKS.length} live books published`}><div class="spiral-track">{Array.from({length:4}).map(()=>(<span>{spiral.split('').map((ch,i)=>(<i style={`--i:${i}`}>{ch===' '?'\u00a0':ch}</i>))}</span>))}</div></div>)}
       <div class={`book-row${row.reverse ? ' book-row--rev' : ''}`} style={`--dur:${row.dur}s`}>
         <ul class="book-row__track" role="list">
           {row.books.map((b, i) => (
@@ -70,7 +80,7 @@ const SHELF_URL = 'https://3000studios.vip/books'
             </li>
           ))}
         </ul>
-      </div>
+      </div></>
     ))}
   </div>
 </section>
@@ -238,6 +248,24 @@ const SHELF_URL = 'https://3000studios.vip/books'
     color: var(--color-amber);
   }
 
+
+  .book-shelf{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%23ffd27a' stroke-width='3'/%3E%3Cpath d='M23 23 L33 33' stroke='%23ffd27a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 15 15, zoom-in}
+  .store-wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-around;pointer-events:none;opacity:.07;transform:perspective(900px) rotateX(8deg);transition:transform .4s}
+  .store-wall span{font-weight:900;font-size:clamp(1.4rem,4vw,3.2rem);text-align:center;transform:translate(calc(var(--mx,0)*1px),calc(var(--my,0)*1px)) rotate(-6deg)}
+  .store-3d{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0}
+  .store-3d a{transform:perspective(600px) rotateX(12deg) rotateY(-10deg);transform-style:preserve-3d;background:linear-gradient(145deg,#2a2140,#0d0a18);border:1px solid rgba(255,210,122,.45);border-radius:14px;padding:14px 18px;color:#fff;text-decoration:none;box-shadow:6px 8px 0 #000,0 18px 34px rgba(0,0,0,.55);transition:transform .25s}
+  .store-3d a:hover,.store-3d a:focus-visible,.store-3d a:active{transform:perspective(600px) rotateX(0) rotateY(0) scale(1.18);z-index:5}
+  .store-3d b{display:block;font-size:1.35rem;text-shadow:2px 2px 0 #7c5cff,4px 4px 0 rgba(0,0,0,.6)}
+  .store-3d span{font-size:.75rem;color:var(--color-amber)}
+  .book-shelf:hover .book-row__track,.book-shelf:focus-within .book-row__track,.book-shelf.is-touched .book-row__track{animation-play-state:paused}
+  .book:hover,.book:focus-visible,.book:active{transform:scale(1.22);z-index:6;position:relative}
+  .book{transition:transform .25s}
+  .spiral-divider{overflow:hidden;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .spiral-track{display:flex;width:max-content;animation:spiral-move calc(var(--beat,.5s)*16) linear infinite}
+  .spiral-track span{display:flex}
+  .spiral-track i{font-style:normal;font-weight:900;color:var(--color-amber);text-shadow:2px 2px 0 #7c5cff;display:inline-block;animation:spiral-letter calc(var(--beat,.5s)*2) ease-in-out infinite;animation-delay:calc(var(--i)*.045s)}
+  @keyframes spiral-move{to{transform:translateX(-25%)}}
+  @keyframes spiral-letter{0%,100%{transform:translateY(-7px) rotateX(55deg) scale(.9)}50%{transform:translateY(7px) rotateX(-55deg) scale(1.18)}}
   @media (prefers-reduced-motion: reduce) {
     .book-row {
       overflow-x: auto;
@@ -267,5 +295,10 @@ const SHELF_URL = 'https://3000studios.vip/books'
       btn.setAttribute('aria-pressed', String(paused))
       if (label) label.textContent = paused ? 'Play' : 'Pause'
     })
+    shelf.addEventListener('pointermove',(e)=>{const r=shelf.getBoundingClientRect();shelf.style.setProperty('--mx',String(((e.clientX-r.left)/r.width-.5)*18));shelf.style.setProperty('--my',String(((e.clientY-r.top)/r.height-.5)*12))})
+    shelf.addEventListener('touchstart',()=>shelf.classList.add('is-touched'),{passive:true})
+    shelf.addEventListener('touchend',()=>setTimeout(()=>shelf.classList.remove('is-touched'),1200),{passive:true})
+    // Beat sync: if site music audio exists use its playback pulse, else 120bpm
+    setInterval(()=>{const a=document.querySelector('audio');shelf.style.setProperty('--beat',a&&!a.paused?'.46s':'.5s')},1000)
   })
 </script>
