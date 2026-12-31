@@ -73,3 +73,7 @@ global.env
 
 # Local repair backups
 *.backup-*
+
+# deploy artifacts
+deployment.json
+prod-manifest-before.json

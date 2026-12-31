@@ -18,7 +18,7 @@ const liveSites = domains.length
   <!-- Hero (dark) — no-print so it doesn't appear on PDF -->
   <section class="section-dark relative overflow-hidden no-print min-h-[80vh] flex items-center" aria-label="Resume hero">
     <HeroVideo src="/videos/hero-resume.mp4" />
-    <SpiderWebBg client:only="react" />
+    <SpiderWebBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
       <div class="max-w-2xl">
         <p class="section-label">Resume</p>
@@ -34,7 +34,7 @@ const liveSites = domains.length
 
   <!-- Resume content (dark) -->
   <section class="section-dark relative overflow-hidden">
-    <PlasmaBg client:only="react" />
+    <PlasmaBg client:visible />
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10">
 
       <!-- Actions -->

@@ -1,0 +1,60 @@
+/* 3000 Studios premium layer — laneB-20261217. Palette: electric blue #008CFF,
+   plasma cyan #00F5FF, neon purple #9D4DFF, magenta #FF2DAA, bg #080B16. */
+:root{--p-blue:#008CFF;--p-cyan:#00F5FF;--p-purple:#9D4DFF;--p-magenta:#FF2DAA;--p-bg:#080B16;
+--p-grad:linear-gradient(92deg,var(--p-blue),var(--p-cyan) 38%,var(--p-purple) 72%,var(--p-magenta))}
+html{scroll-behavior:smooth}
+body{background-color:var(--p-bg)}
+::selection{background:var(--p-purple);color:#fff}
+:focus-visible{outline:2px solid var(--p-cyan);outline-offset:3px;border-radius:4px}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--p-bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--p-blue),var(--p-purple),var(--p-magenta));border-radius:8px;border:2px solid var(--p-bg)}
+/* animated light trails */
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.55;
+background:
+ radial-gradient(42rem 18rem at 12% 8%,rgba(0,140,255,.20),transparent 65%),
+ radial-gradient(38rem 16rem at 88% 18%,rgba(157,77,255,.18),transparent 65%),
+ radial-gradient(34rem 15rem at 70% 88%,rgba(255,45,170,.13),transparent 65%),
+ radial-gradient(30rem 14rem at 18% 92%,rgba(0,245,255,.12),transparent 65%);
+animation:p-drift 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;left:-30%;right:-30%;top:0;height:2px;z-index:60;pointer-events:none;
+background:linear-gradient(90deg,transparent,var(--p-blue),var(--p-cyan),var(--p-purple),var(--p-magenta),transparent);
+background-size:50% 100%;background-repeat:no-repeat;animation:p-trail 7s linear infinite;filter:drop-shadow(0 0 6px var(--p-cyan))}
+@keyframes p-drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+@keyframes p-trail{from{background-position:-60% 0}to{background-position:160% 0}}
+/* hero */
+.hero h1,.hero h2,header.hero h1{background:var(--p-grad);background-size:220% 100%;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+animation:p-shimmer 9s ease-in-out infinite}
+@keyframes p-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero img,.hero picture img{animation:p-kenburns 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes p-kenburns{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+/* liquid glass + hovers */
+.card,.panel,.tile,article,.glass{background-color:rgba(16,23,40,.55);backdrop-filter:blur(14px) saturate(150%);
+-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(0,245,255,.18);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 44px rgba(0,0,0,.42);
+transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.card:hover,.panel:hover,.tile:hover,article:hover{transform:translateY(-6px);
+border-color:rgba(0,245,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 60px rgba(0,0,0,.55),0 0 34px rgba(0,140,255,.35)}
+a,button{transition:color .3s,background-color .3s,box-shadow .35s,transform .35s,border-color .3s}
+.btn,.button,button,a[class*="btn"]{position:relative}
+.btn:hover,.button:hover,button:hover,a[class*="btn"]:hover{transform:translateY(-2px);
+box-shadow:0 10px 30px rgba(0,140,255,.45),0 0 22px rgba(255,45,170,.28)}
+img{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+a:hover>img,.card:hover img,article:hover img{transform:scale(1.035);filter:saturate(1.18) contrast(1.05)}
+/* scroll reveal (JS adds .p-in) */
+.p-reveal{opacity:0;transform:translateY(26px)}
+.p-reveal.p-in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+/* equalizer */
+.p-eq{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;gap:3px;align-items:flex-end;height:26px;
+padding:7px 9px;border-radius:12px;background:rgba(8,11,22,.55);border:1px solid rgba(0,245,255,.3);
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
+.p-eq i{width:4px;border-radius:2px;background:linear-gradient(var(--p-magenta),var(--p-purple),var(--p-cyan));
+animation:p-eq 1.1s ease-in-out infinite}
+.p-eq i:nth-child(2){animation-delay:.14s}.p-eq i:nth-child(3){animation-delay:.28s}
+.p-eq i:nth-child(4){animation-delay:.42s}.p-eq i:nth-child(5){animation-delay:.56s}
+.p-eq i:nth-child(6){animation-delay:.7s}.p-eq i:nth-child(7){animation-delay:.84s}
+@keyframes p-eq{0%,100%{height:6px}50%{height:22px}}
+@media(max-width:640px){.p-eq{right:8px;bottom:8px;transform:scale(.82);transform-origin:bottom right}
+.hero h1{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.hero h1,.hero img,.p-eq i{animation:none}
+.p-reveal{opacity:1;transform:none}html{scroll-behavior:auto}}

@@ -21,6 +21,8 @@ const staticPages: SitemapPage[] = [
   { url: '/resume', priority: '0.8', changefreq: 'monthly' },
   { url: '/blog', priority: '0.8', changefreq: 'weekly' },
   { url: '/contact', priority: '0.9', changefreq: 'monthly' },
+  { url: '/privacy', priority: '0.5', changefreq: 'monthly' },
+  { url: '/terms', priority: '0.5', changefreq: 'monthly' },
 ]
 
 export const GET: APIRoute = () => {

@@ -16,7 +16,7 @@ import HeroVideo from '../components/HeroVideo.astro'
   <!-- ── Hero (dark) ── -->
   <section class="section-dark relative overflow-hidden min-h-[80vh] flex items-center">
     <HeroVideo src="/videos/hero-about.mp4" />
-    <NeuralNetBg client:only="react" />
+    <NeuralNetBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32">
       <div class="max-w-3xl">
         <p class="section-label">About</p>
@@ -33,7 +33,7 @@ import HeroVideo from '../components/HeroVideo.astro'
 
   <!-- ── Philosophy (light) ── -->
   <section class="section-light relative overflow-hidden">
-    <HexGridBg client:only="react" light />
+    <HexGridBg client:visible light />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
         <div class="reveal-left">
@@ -80,7 +80,7 @@ import HeroVideo from '../components/HeroVideo.astro'
 
   <!-- ── Experience (dark) ── -->
   <section class="section-dark relative overflow-hidden">
-    <PlasmaBg client:only="react" />
+    <PlasmaBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-28">
       <div class="reveal-up mb-14">
         <p class="section-label">Experience</p>
@@ -160,7 +160,7 @@ import HeroVideo from '../components/HeroVideo.astro'
 
   <!-- ── Education (light) ── -->
   <section class="section-light relative overflow-hidden">
-    <WaveGridBg client:only="react" light />
+    <WaveGridBg client:visible light />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24">
       <div class="reveal-up mb-12">
         <p class="section-label">Education</p>
@@ -198,7 +198,7 @@ import HeroVideo from '../components/HeroVideo.astro'
 
   <!-- ── CTA (dark) ── -->
   <section class="section-dark relative overflow-hidden">
-    <ParticleFieldBg client:only="react" />
+    <ParticleFieldBg client:visible />
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24">
       <div class="reveal-up max-w-xl">
         <h2 class="text-4xl font-black mb-5 text-[var(--color-text)]">Ready to work together?</h2>
