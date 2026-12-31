@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeremy Swain — Resumes</title>
+<meta name="description" content="Jeremy Swain — AI Engineer & Automation Specialist. Main resume, plus a code-gated vault of tailored resume layouts and a drag-and-drop resume builder.">
+<link rel="stylesheet" href="assets/vault.css">
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="sitebar-inner">
+    <a class="brand" href="./">Jeremy&nbsp;Swain</a>
+    <nav class="tabs" aria-label="Resume sections">
+      <button class="tab is-active" data-view="main">Main Resume</button>
+      <button class="tab" data-view="grid" id="tab-grid" hidden>Layout Vault</button>
+      <button class="tab" data-view="builder" id="tab-builder" hidden>Resume Builder</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PUBLIC VIEW : MAIN RESUME + CODE BOX ============ -->
+  <section id="view-main" class="view">
+    <div class="page-head">
+      <h1>Resume</h1>
+      <p class="lede">AI Engineer &amp; Automation Specialist — full project lifecycle, from requirements to production.</p>
+    </div>
+
+    <div id="main-resume" class="sheet-wrap"></div>
+
+    <div class="gate-card" id="gate-card">
+      <h2>Resume Vault</h2>
+      <p>Tailored versions of this resume — 50 layouts across AI engineering, automation, analysis, web, games, commerce and media — plus a drag-and-drop builder stocked with every role, project and accomplishment. Enter the access code to open the vault.</p>
+      <form id="gate-form" autocomplete="off">
+        <label class="sr-only" for="gate-code">Access code</label>
+        <input id="gate-code" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Access code" aria-describedby="gate-msg">
+        <button type="submit" class="btn btn-primary">Unlock</button>
+      </form>
+      <p id="gate-msg" class="gate-msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ VAULT VIEW : 50 LAYOUT GRID ============ -->
+  <section id="view-grid" class="view" hidden>
+    <div class="page-head">
+      <h1>Layout Vault — 50 Tailored Resumes</h1>
+      <p class="lede">Every layout below is completely filled out with the same verified record, re-ordered and re-emphasized for its focus. Click any card for the full resume.</p>
+      <div class="filter-row" id="type-filters" role="group" aria-label="Filter by resume type"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- ============ VAULT VIEW : BUILDER ============ -->
+  <section id="view-builder" class="view" hidden>
+    <div class="page-head">
+      <h1>Resume Builder</h1>
+      <p class="lede">Drag pieces from the library into the canvas — or click a piece to add it. Drag pieces on the canvas to reorder them, then print or copy your build.</p>
+    </div>
+    <div class="builder-bar">
+      <label>Base layout
+        <select id="builder-layout"></select>
+      </label>
+      <label>Accent
+        <select id="builder-theme"></select>
+      </label>
+      <button class="btn" id="btn-copy">Copy as text (ATS)</button>
+      <button class="btn" id="btn-print-build">Print / PDF</button>
+      <button class="btn btn-quiet" id="btn-reset-build">Reset</button>
+    </div>
+    <div class="builder">
+      <aside class="library" id="library" aria-label="Piece library"></aside>
+      <div class="canvas-wrap">
+        <div id="canvas" class="canvas"></div>
+        <p class="canvas-hint">Drop pieces here. Drag a placed piece to move it; × removes it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREVIEW VIEW ============ -->
+  <section id="view-preview" class="view" hidden>
+    <div class="preview-bar">
+      <button class="btn" id="btn-back-grid">← Back to vault</button>
+      <span id="preview-title" class="preview-title"></span>
+      <button class="btn btn-primary" id="btn-print-preview">Print / PDF</button>
+    </div>
+    <div id="preview-sheet" class="sheet-wrap"></div>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <p>Jeremy Swain · Acworth, GA (Atlanta Metro) · Open to Remote · <a href="https://swain.pro">Swain.pro</a></p>
+</footer>
+
+<div id="print-area" aria-hidden="true"></div>
+
+<script src="assets/content.js"></script>
+<script src="assets/layouts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
